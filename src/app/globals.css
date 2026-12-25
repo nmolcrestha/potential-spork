@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #22243d;
+  --color-muted: #565a75;
+  --color-line: #d9dce6;
+  --color-brand: #c2351d;
+  --color-brand-bright: #e2583e;
+  --color-sun: #f9c04a;
+  --color-sun-soft: #fdf0d3;
+  --color-night: #14162b;
+  --color-night-muted: #c9cde4;
+  --color-night-line: #8d93b8;
+
+  --font-sans: var(--font-anek-latin), "Segoe UI", sans-serif;
+  --font-hand: var(--font-kalam), "Comic Sans MS", cursive;
+
+  --text-display: clamp(2.625rem, 6.2vw, 4.875rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
+  --text-heading: clamp(2rem, 4vw, 3rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.02em;
+
+  --spacing-section: clamp(4.5rem, 9vw, 7.5rem);
+
+  --animate-wiggle: wiggle 1.6s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+}
+
+/* Paths for the background doodles. FloatingDoodles picks one per doodle. */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(46px, -34px) rotate(8deg);
+  }
+  66% {
+    transform: translate(-28px, 30px) rotate(-6deg);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  30% {
+    transform: translate(-50px, -22px) rotate(-9deg);
+  }
+  70% {
+    transform: translate(24px, -52px) rotate(5deg);
+  }
+}
+
+@keyframes drift-c {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(30px, 48px) rotate(7deg);
+  }
+  75% {
+    transform: translate(-44px, 14px) rotate(-7deg);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-bright);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
